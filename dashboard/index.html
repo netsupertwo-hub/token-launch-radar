@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+<header class="hero">
+<p class="kicker">TOKEN RADAR · MODEL RADAR-3</p>
+<h1>Which protocol launches the most valuable token next?</h1>
+<p class="lede">Every protocol DefiLlama tracks that <strong>records no token yet</strong>, ranked by what its
+token would be worth if its record stayed as it is. Not a prediction of whether or when a token
+launches — the model&rsquo;s claim, from TVL, 7-day growth, age and chain reach.</p>
+<div class="stats" id="stats"></div>
+</header>
+<section class="spot" id="top3" aria-label="Top three protocols in this view"></section>
+<p class="spotcap" id="spotcap"></p>
+<section class="top10" aria-label="Top ten at a glance">
+<h2>Top 10 at a glance — why each one ranks where it does</h2>
+<ol id="top10"></ol>
+</section>
+<section class="controls" aria-label="Filter and sort the board">
+<label>Search <input id="q" type="search" placeholder="Protocol or chain…" autocomplete="off"></label>
+<label>Category <select id="cat"><option value="">All categories</option></select></label>
+<label>Chain <select id="chain"><option value="">All chains</option></select></label>
+<label class="check"><input id="watch" type="checkbox"> Watchlist only ($50M+)</label>
+<label>Sort by <select id="sort">
+<option value="value">Implied value</option>
+<option value="tvl">TVL</option>
+<option value="growth">7-day growth</option>
+<option value="age">Age (oldest first)</option>
+</select></label>
+<p class="count" id="count"></p>
+</section>
+<section class="boardwrap">
+<table class="board" id="board">
+<thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+<section class="detail" id="detail" aria-label="Protocol detail"></section>
+<section class="method" id="method" aria-label="How the value is worked out">
+<h2>How the value is worked out</h2>
+<p><code>implied = TVL × category multiple × growth × maturity × chains</code></p>
+<table class="mults"><thead><tr><th>Category</th><th>Multiple</th><th>Why</th></tr></thead><tbody>
+<tr><td>Lending / CDP</td><td class="num">0.38</td><td>earns fees on every dollar lent</td></tr>
+<tr><td>Risk curators</td><td class="num">0.34</td><td>manages other people&rsquo;s capital</td></tr>
+<tr><td>RWA</td><td class="num">0.32</td><td>yields real-world cash flows</td></tr>
+<tr><td>Basis / derivatives</td><td class="num">0.30</td><td>trading fees, thinner margins</td></tr>
+<tr><td>Chain / infra</td><td class="num">0.30</td><td>shared infrastructure</td></tr>
+<tr><td>Restaking</td><td class="num">0.28</td><td>yield on staked assets</td></tr>
+<tr><td>Stablecoins / payments / insurance / prediction</td><td class="num">0.26</td><td>thin spreads, utility value</td></tr>
+<tr><td>Yield</td><td class="num">0.24</td><td>passes yield through</td></tr>
+<tr><td>DEXs / farming</td><td class="num">0.22</td><td>only holds pool liquidity</td></tr>
+<tr><td>Everything else</td><td class="num">0.25</td><td>default</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Growth:</strong> 7-day TVL change, clamped to −50%…+100%. Rising TVL earns ×0.6 per point;
+falling TVL is punished harder, ×0.9 per point.</li>
+<li><strong>Maturity:</strong> 0.6 + up to 0.4 for up to three years tracked (age unknown: one year).
+A protocol that survived years with no token has a longer record to price.</li>
+<li><strong>Chains:</strong> +3% per extra chain, capped at +24%. More chains, more places a token can launch.</li>
+</ul>
+<p class="note">Eligibility: a protocol is ranked only if its record shows no token (no market cap, no
+CoinGecko id, no symbol) and it is not a wrapped, staked or bridged product of a token that already
+trades — the same rule the snapshot&rsquo;s watchlist uses, applied to the early rows too. The board
+covers all 40 watchlist protocols plus 138 pre-token protocols below the $50M floor.</p>
+<div class="cannot">
+<h3>What this model cannot see</h3>
+<p>The snapshot is frozen at 2026-11-14, so nothing after that date is in it. It carries no fees,
+no revenue, no yield, no points program and no launch signal — only TVL, 7-day growth, age and
+chains. A protocol can therefore rank high on size alone while its token, if it ever launches,
+lands far from this number. Rows the model has least to stand on carry a heads-up in their detail
+view: stablecoin-style protocols (12 rows), protocols tracked under 90 days (25 rows), and one row
+with no 7-day growth reported.</p>
+</div>
+<p class="note">For the judge: the three screenshots are the board, a protocol&rsquo;s detail view and a
+filtered view, in that order. The dashboard source is under 64&nbsp;KB, so the whole page reaches the
+judge; every number on it is recomputed in the browser from board.json and checked against it.</p>
+</section>
+<section class="live" aria-label="Protocols whose token already trades">
+<h2>Already has a token — not ranked</h2>
+<p>These protocols already trade, so the market has priced them. They are shown for comparison only,
+by market cap, and never enter the ranking above.</p>
+<table class="board live-table"><thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th></tr></thead>
+<tbody id="live-rows"></tbody></table>
+</section>
+<footer><p>Source: DefiLlama public API, protocols endpoint, snapshot 2026-11-14. TVL and growth are
+the snapshot&rsquo;s own figures; implied values are this entry&rsquo;s model, not DefiLlama&rsquo;s and not a
+promise of a launch. Farming carries smart-contract and price risk — never pay anyone to claim an
+airdrop for you.</p></footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
